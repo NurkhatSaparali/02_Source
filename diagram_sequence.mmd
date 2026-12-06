@@ -2,18 +2,18 @@ sequenceDiagram
     actor Visitor
     participant Browser as Browser (index.html)
     participant AppJS as Client Logic (app.js)
-    participant MailClient as OS Mail Client (mailto)
+    participant MailClient as OS Mail Client
 
     Visitor->>Browser: Opens website via HTTPS
-    Browser->>AppJS: DOMContentLoaded (initial/saved language)
-    AppJS->>Browser: Renders localized text, metadata, and <html lang>
+    Browser->>AppJS: DOMContentLoaded (initial or saved language)
+    AppJS->>Browser: Renders localized text, metadata, and html lang
     Visitor->>Browser: Clicks language button (KZ / RU / EN)
     Browser->>AppJS: setLanguage(lang)
-    AppJS->>Browser: Updates DOM strings, <title>, alt text, and localStorage
+    AppJS->>Browser: Updates DOM strings, page title, alt text, and localStorage
     Visitor->>Browser: Submits contact form (Name, Email, Message)
     Browser->>AppJS: validateForm()
     alt Invalid or empty fields
         AppJS->>Browser: Displays localized validation error
     else Valid input
-        AppJS->>MailClient: Opens mailto:nurkhatsaparali@gmail.com
+        AppJS->>MailClient: Opens mailto action to author email
     end
