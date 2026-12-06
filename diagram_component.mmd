@@ -1,13 +1,13 @@
-graph TD
-    subgraph Client_Browser ["Client Browser Environment"]
-        HTML["index.html<br/>Semantic Structure and ARIA"]
-        CSS["styles.css<br/>Responsive Desktop and Mobile Layout"]
-        JS["app.js<br/>i18n Engine and Form Validator"]
-        I18N[("Translations Store<br/>kk, ru, en Dictionary")]
-        IMG["assets/profile.jpg<br/>Portrait Media"]
+flowchart TD
+    subgraph Client_Browser
+        HTML["index.html - Semantic Structure and ARIA"]
+        CSS["styles.css - Responsive Desktop and Mobile Layout"]
+        JS["app.js - i18n Engine and Form Validator"]
+        I18N[("Translations Store - kk, ru, en Dictionary")]
+        IMG["assets/profile.jpg - Portrait Media"]
     end
 
-    Hosting["InfinityFree Static Hosting<br/>HTTPS and htdocs"] --> HTML
+    Hosting["InfinityFree Static Hosting - HTTPS and htdocs"] --> HTML
     Hosting --> CSS
     Hosting --> JS
     Hosting --> IMG
