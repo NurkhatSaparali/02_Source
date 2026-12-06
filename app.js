@@ -265,11 +265,19 @@
   };
   let activeStatus = { key: null, type: "" };
 
+  function normalizeLang(lang) {
+    if (typeof lang !== "string") {
+      return DEFAULT_LANG;
+    }
+    const cleaned = lang.trim().toLowerCase();
+    return SUPPORTED_LANGS.includes(cleaned) ? cleaned : DEFAULT_LANG;
+  }
+
   function readSavedLang() {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved && SUPPORTED_LANGS.includes(saved)) {
-        return saved;
+      if (window.localStorage) {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        return normalizeLang(saved);
       }
     } catch (_err) {
       // Ignore storage access errors in restricted browser contexts.
@@ -279,7 +287,9 @@
 
   function saveLang(lang) {
     try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
+      if (window.localStorage) {
+        window.localStorage.setItem(STORAGE_KEY, lang);
+      }
     } catch (_err) {
       // Ignore storage write errors in restricted browser contexts.
     }
@@ -331,7 +341,7 @@
   }
 
   function setLanguage(lang) {
-    const nextLang = SUPPORTED_LANGS.includes(lang) ? lang : DEFAULT_LANG;
+    const nextLang = normalizeLang(lang);
     currentLang = nextLang;
 
     document.documentElement.lang = nextLang;
@@ -381,7 +391,7 @@
   }
 
   function isValidEmail(value) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+    return /^[^\s@]+@(?:[^\s@.]+\.)+[^\s@.]{2,}$/.test(value);
   }
 
   function validateField(field, value) {
@@ -436,7 +446,7 @@
       "",
       `${t("mailBodyMessage")}:`,
       message
-    ].join("\n");
+    ].join("\r\n");
 
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
@@ -466,6 +476,9 @@
             if (!activeFieldErrors.name && !activeFieldErrors.email && !activeFieldErrors.message) {
               activeStatus = { key: null, type: "" };
             }
+            renderValidationMessages();
+          } else if (activeStatus.type === "is-success") {
+            activeStatus = { key: null, type: "" };
             renderValidationMessages();
           }
         });

@@ -45,8 +45,8 @@
           src="assets/profile.jpg"
           alt="Portrait photograph of Saparali Nurkhat"
           data-i18n-alt="profileAlt"
-          width="112"
-          height="112"
+          width="104"
+          height="104"
         >
         <div class="hero-copy">
           <h1 id="hero-heading" data-i18n="heroName">Saparali Nurkhat</h1>
@@ -198,7 +198,7 @@
             aria-describedby="error-name"
             required
           >
-          <p id="error-name" class="field-error" role="alert"></p>
+          <p id="error-name" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="form-field">
@@ -213,7 +213,7 @@
             aria-describedby="error-email"
             required
           >
-          <p id="error-email" class="field-error" role="alert"></p>
+          <p id="error-email" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="form-field">
@@ -227,12 +227,12 @@
             aria-describedby="error-message"
             required
           ></textarea>
-          <p id="error-message" class="field-error" role="alert"></p>
+          <p id="error-message" class="field-error" aria-live="polite"></p>
         </div>
 
         <div class="form-actions">
           <button type="submit" class="submit-btn" data-i18n="formSubmit">Send via Email</button>
-          <p id="form-status" class="form-status" aria-live="polite"></p>
+          <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
       </form>
 
