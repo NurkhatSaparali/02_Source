@@ -235,11 +235,11 @@ h2 {
 }
 
 .profile-photo {
-  width: 104px;
-  height: 104px;
-  border-radius: 50%;
+  width: 96px;
+  height: 128px;
+  border-radius: 12px;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center top;
   border: 1px solid var(--border);
   flex-shrink: 0;
   display: block;
@@ -525,8 +525,8 @@ h2 {
   }
 
   .profile-photo {
-    width: 88px;
-    height: 88px;
+    width: 84px;
+    height: 112px;
   }
 
   h1 {

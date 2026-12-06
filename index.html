@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="Personal portfolio of Saparali Nurkhat — Bachelor's student in Information Systems at KBTU (SITE) and IT Department Intern.">
   <title>Saparali Nurkhat — Portfolio</title>
   <link rel="stylesheet" href="styles.css">
@@ -45,8 +47,10 @@
           src="assets/profile.jpg"
           alt="Portrait photograph of Saparali Nurkhat"
           data-i18n-alt="profileAlt"
-          width="104"
-          height="104"
+          width="96"
+          height="128"
+          decoding="async"
+          fetchpriority="high"
         >
         <div class="hero-copy">
           <h1 id="hero-heading" data-i18n="heroName">Saparali Nurkhat</h1>
@@ -120,7 +124,9 @@
               href="https://github.com/lashbayev/Web-project"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="View Student Internship &amp; Pet-Project Finder repository on GitHub"
               data-i18n="viewRepository"
+              data-i18n-aria-label="projWebRepoAria"
             >View repository on GitHub</a>
           </p>
         </article>
@@ -139,7 +145,9 @@
               href="https://github.com/kunesbaykazyna/universitySystem-project"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="View Research-Oriented University System repository on GitHub"
               data-i18n="viewRepository"
+              data-i18n-aria-label="projOopRepoAria"
             >View repository on GitHub</a>
           </p>
         </article>
@@ -193,6 +201,7 @@
             name="name"
             type="text"
             autocomplete="name"
+            maxlength="100"
             placeholder="Your name"
             data-i18n-placeholder="formNamePlaceholder"
             aria-describedby="error-name"
@@ -208,6 +217,7 @@
             name="email"
             type="email"
             autocomplete="email"
+            maxlength="150"
             placeholder="you@example.com"
             data-i18n-placeholder="formEmailPlaceholder"
             aria-describedby="error-email"
@@ -222,6 +232,7 @@
             id="contact-message"
             name="message"
             rows="4"
+            maxlength="800"
             placeholder="Write your message here..."
             data-i18n-placeholder="formMessagePlaceholder"
             aria-describedby="error-message"
