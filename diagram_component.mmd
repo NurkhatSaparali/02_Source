@@ -1,0 +1,16 @@
+graph TD
+    subgraph Client_Browser [Client Browser Environment]
+        HTML[index.html<br/>Semantic Structure & ARIA]
+        CSS[styles.css<br/>Responsive Desktop/Mobile Layout]
+        JS[app.js<br/>i18n Engine & Form Validator]
+        I18N[(Translations Store<br/>kk / ru / en Dictionary)]
+        IMG[assets/profile.jpg<br/>Portrait Media]
+    end
+
+    Hosting[InfinityFree Static Hosting<br/>HTTPS / htdocs] --> HTML
+    Hosting --> CSS
+    Hosting --> JS
+    Hosting --> IMG
+    HTML --> CSS
+    HTML --> JS
+    JS --> I18N
